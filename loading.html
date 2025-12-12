@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Loading...</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      color: white;
+      font-family: system-ui, sans-serif;
+    }
+
+    .loader {
+      width: 60px;
+      height: 60px;
+      border: 6px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .text {
+      position: absolute;
+      bottom: 60px;
+      font-size: 14px;
+      opacity: 0.7;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader"></div>
+  <div class="text">Loading...</div>
+
+  <script>
+    // 3 秒后跳转到 index.html
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 3000);
+  </script>
+
+</body>
+
+</html>

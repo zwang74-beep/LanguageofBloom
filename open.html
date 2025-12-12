@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Flower World – Opening</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding: 0 30px;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    #container {
+      max-width: 600px;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 40px;
+    }
+
+    #enter-btn {
+      padding: 12px 28px;
+      font-size: 16px;
+      border-radius: 999px;
+      border: 3px solid #000;
+      background: #fff;
+      color: #000;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 0 #000;
+      transition: transform .1s, box-shadow .1s;
+    }
+
+    #enter-btn:hover {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #000;
+    }
+
+    #enter-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #000;
+    }
+
+    /* 光标点 */
+    #cursor-dot {
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* 花花粒子 */
+    .petal {
+      position: absolute;
+      pointer-events: none;
+      animation: fall 1.5s linear forwards;
+      color: #fff;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.3) rotate(25deg);
+      }
+    }
+    .intro-text {
+  max-width: 520px;
+  margin: 24px auto 28px auto;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.intro-text p {
+  margin: 0 0 18px 0;
+}
+/* ============================
+   Floating PNG Layer (Option A)
+   ============================ */
+
+#floating-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* 不挡 ENTER 按钮 */
+  z-index: 0;
+}
+
+/* 所有漂浮 PNG 的通用样式 */
+.float {
+  position: absolute;
+  width: 140px;          /* 👈 可以调大小 */
+  opacity: 0.15;         /* 👈 半透明更水彩 */
+  filter: grayscale(100%) contrast(1.1) brightness(0.9);
+  animation: drift 14s ease-in-out infinite;
+}
+
+.petal.i,
+.petal.j,
+.petal.k {
+  width: 90px;                 /* 比 a/b/c/d 小 */
+  opacity: 0.08;               /* 花影感 */
+  filter: grayscale(100%) contrast(1.1) brightness(0.9);
+}
+
+.petal.a {
+  top: 2%;
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.petal.b {
+  top: 8%;
+  left: 75%;
+  animation-delay: 3s;
+}
+
+.petal.c {
+  top: 79%;
+  left: 20%;
+  animation-delay: 6s;
+}
+
+.petal.d {
+  top: 70%;
+  left: 80%;
+  animation-delay: 9s;
+}
+
+/* 右侧偏中（避开 d） */
+.petal.i {
+  top: 38%;
+  left: 92%;
+  animation-delay: 10s;
+}
+
+/* 上方偏右（避开 b） */
+.petal.j {
+  top: 18%;
+  left: 55%;
+  animation-delay: 2s;
+}
+
+/* 左侧偏下（避开 a / c） */
+.petal.k {
+  top: 62%;
+  left: 4%;
+  animation-delay: 6s;
+}
+
+
+
+
+
+/* 呼吸式漂浮动画 */
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(24px, -32px) rotate(6deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+  </style>
+</head>
+
+<body>
+<div id="floating-layer">
+  <img src="petal1.png" class="float petal a">
+  <img src="petal2.png" class="float petal b">
+  <img src="petal3.png" class="float petal c">
+  <img src="petal4.png" class="float petal d">
+</div>
+<img src="petal1.png" class="float petal i">
+<img src="petal3.png" class="float petal j">
+<img src="petal4.png" class="float petal k">
+
+<div id="cursor-dot"></div>
+
+<div id="container">
+  <h1>Flower World</h1>
+
+  <div class="intro-text">
+    <p>
+      Your voice reshapes the flower, <br>
+and every emotion blooms into form.<br>
+Positive words make petals swell and breathe.<br>
+Negative words tighten the structure, <br>
+pulling it into angular tension.
+    </p>
+
+    <p>
+      The flower is the mirror<br>
+where the temperature of language<br>
+is quietly, visually reflected.
+    </p>
+  </div>
+
+  <button id="enter-btn" onclick="enterApp()">ENTER</button>
+</div>
+
+
+  <script>
+    /* ----------------------------------
+       保留原始进入 loading.html 的逻辑
+    ----------------------------------*/
+    function enterApp() {
+      sessionStorage.setItem("fromOpening", "yes");
+      window.location.href = "loading.html";
+    }
+
+    /* ----------------------------------
+       鼠标跟随光点 + 掉落花朵
+    ----------------------------------*/
+    const cursorDot = document.getElementById("cursor-dot");
+    const flowers = ["❀", "✿", "✾", "❁", "❇"];
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + "px";
+      cursorDot.style.top = mouseY + "px";
+
+      createPetal(mouseX, mouseY);
+    });
+
+    function createPetal(x, y) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+
+      // 小花花随机大小
+      petal.style.fontSize = (12 + Math.random() * 10) + "px";
+
+      // 随机偏移（更自然）
+      const offsetX = (Math.random() - 0.5) * 30;
+      const offsetY = (Math.random() - 0.5) * 10;
+
+      petal.style.left = (x + offsetX) + "px";
+      petal.style.top = (y + offsetY) + "px";
+
+      document.body.appendChild(petal);
+
+      setTimeout(() => petal.remove(), 1500);
+    }
+
+    /* ----------------------------------
+       即使鼠标不动 → 持续掉落花朵
+    ----------------------------------*/
+    setInterval(() => {
+      createPetal(mouseX, mouseY);
+    }, 300);  // 每 0.3 秒掉落一朵
+  </script>
+
+</body>
+</html>
